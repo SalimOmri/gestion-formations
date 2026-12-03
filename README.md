@@ -2,7 +2,7 @@
 
 Application Web de gestion des formations, développée avec **Spring Boot** (Spring MVC, Spring Data JPA, Thymeleaf) puis sécurisée avec **Spring Security** : comptes en base de données, mots de passe hachés (BCrypt), rôles USER / ADMIN, et API REST protégée par **jeton JWT**.
 
-Projet réalisé en travaux pratiques — ISET Sfax, classe DSIR 12.
+Projet réalisé en travaux pratiques - ISET Sfax.
 
 ![Accueil](docs/images/accueil.png)
 
@@ -114,10 +114,6 @@ Puis ouvrir http://localhost:8080 et se connecter avec un compte de démonstrati
 ### Tester avec Postman
 
 Importer `Formations_API.postman_collection.json` : lancer d'abord **Login admin** (le jeton est enregistré dans la variable `token`), puis les requêtes suivantes. Chaque requête vérifie le code attendu (200, 201, 204, 401, 403, 404, 409).
-
-### Page de démonstration du jeton
-
-http://localhost:8080/api-demo.html : la page appelle `/api/auth/login`, enregistre le jeton dans le **localStorage** (clé `jwt`) et appelle l'API avec `Authorization: Bearer`. Dans DevTools : *Application → Local Storage*.
 
 ### Tester avec curl (Windows CMD : guillemets doubles et `\"` dans le JSON)
 
