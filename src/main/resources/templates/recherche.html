@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"><title>Rechercher une formation</title></head>
+<body><div class="app">
+<aside th:replace="~{fragments :: nav('recherche')}"></aside>
+<main>
+  <div class="page-head"><h1>Rechercher une formation</h1><p>Affichez les sessions d’un thème comprises dans une période.</p></div>
+  <form class="card filters" th:action="@{/recherche}" method="get">
+    <input type="hidden" name="s" value="1">
+    <label>Thème
+      <select name="themeId">
+        <option value="">-- Tous les thèmes --</option>
+        <option th:each="t : ${themes}" th:value="${t.id}" th:text="${t.theme}" th:selected="${t.id == themeId}"></option>
+      </select>
+    </label>
+    <label>Du <input type="date" name="du" th:value="${du}"></label>
+    <label>Au <input type="date" name="au" th:value="${au}"></label>
+    <button type="submit">Rechercher</button>
+  </form>
+  <section th:if="${resultats != null}">
+    <h2 class="list-title" th:text="${resultats.size()} + (${resultats.size() > 1} ? ' sessions trouvées' : ' session trouvée')"></h2>
+    <ul class="sessions">
+      <th:block th:each="s : ${resultats}"><li th:replace="~{fragments :: session(${s}, false)}"></li></th:block>
+    </ul>
+    <p class="card empty" th:if="${resultats.empty}">Aucune session ne correspond à ces critères. Élargissez la période ou changez de thème.</p>
+  </section>
+</main>
+</div></body></html>

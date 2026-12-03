@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"><title>Accueil — Gestion des formations</title></head>
+<body>
+<header class="hero">
+  <div class="hero-user">
+    <span sec:authorize="isAuthenticated()">Connecté : <strong sec:authentication="name">utilisateur</strong></span>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post"><button type="submit" class="ghost">Se déconnecter</button></form>
+    <a sec:authorize="!isAuthenticated()" class="ghost" th:href="@{/login}">Se connecter</a>
+  </div>
+  <h1>APPLICATION DE GESTION DES FORMATIONS</h1>
+  <p>Accueil</p>
+</header>
+<div class="tiles">
+  <a class="tile main" th:href="@{/recherche}"><strong>Rechercher une formation</strong><span>Trouvez les sessions d’un thème sur une période donnée.</span></a>
+  <a class="tile" th:href="@{/apprenants}"><strong>Gestion des apprenants</strong><span>Ajoutez et consultez les apprenants.</span></a>
+  <a class="tile" th:href="@{/themes}"><strong>Gestion des thèmes</strong><span>Créez les thèmes et leurs mots-clés.</span></a>
+  <a class="tile" th:href="@{/sessions}"><strong>Gestion des sessions</strong><span>Planifiez une session avec ses dates.</span></a>
+  <a class="tile" th:href="@{/inscriptions}"><strong>Inscriptions</strong><span>Inscrivez un apprenant à une session.</span></a>
+</div>
+</body></html>

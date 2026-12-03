@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"><title>Inscriptions</title></head>
+<body><div class="app">
+<aside th:replace="~{fragments :: nav('inscriptions')}"></aside>
+<main>
+  <div class="page-head"><h1>Inscriptions</h1><p>Inscrivez un apprenant à une session de formation.</p></div>
+  <div class="notice" role="status" th:if="${message}" th:text="${message}"></div>
+  <div class="alert" role="alert" th:if="${erreur}" th:text="${erreur}"></div>
+  <div class="split">
+    <form class="card" sec:authorize="hasRole('ADMIN')" th:action="@{/inscriptions}" th:object="${inscription}" method="post">
+      <h2 th:text="${inscription.id == null} ? 'Nouvelle inscription' : 'Modifier l’inscription'">Nouvelle inscription</h2>
+      <input type="hidden" th:field="*{id}">
+      <label>Apprenant
+        <select th:field="*{apprenant.id}" required>
+          <option value="">-- Choisir --</option>
+          <option th:each="a : ${apprenants}" th:value="${a.id}" th:text="${a.prenom + ' ' + a.nom + ' (' + a.numero + ')'}"></option>
+        </select>
+      </label>
+      <label>Session
+        <select th:field="*{session.id}" required>
+          <option value="">-- Choisir --</option>
+          <option th:each="s : ${sessions}" th:value="${s.id}" th:text="${s.description + ' [' + s.theme.theme + ']'}"></option>
+        </select>
+      </label>
+      <label>Date d’inscription <input type="date" th:field="*{dateInscription}" required></label>
+      <button type="submit" th:text="${inscription.id == null} ? 'Inscrire' : 'Enregistrer'">Inscrire</button>
+      <a class="btn-link" th:if="${inscription.id != null}" th:href="@{/inscriptions}">Annuler</a>
+    </form>
+    <div class="card" sec:authorize="!hasRole('ADMIN')"><h2>Consultation</h2><p class="muted">Seul un administrateur peut enregistrer des inscriptions. Vous pouvez consulter la liste.</p></div>
+    <section>
+      <h2 class="list-title">Inscriptions enregistrées</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Apprenant</th><th>Session</th><th>Date</th><th sec:authorize="hasRole('ADMIN')">Actions</th></tr>
+          <tr th:each="i : ${liste}">
+            <td th:text="${i.apprenant.prenom + ' ' + i.apprenant.nom}"></td>
+            <td th:text="${i.session.description}"></td>
+            <td th:text="${#temporals.format(i.dateInscription,'dd/MM/yyyy')}"></td>
+            <td sec:authorize="hasRole('ADMIN')"><div class="actions"><a class="link" th:href="@{/inscriptions/{id}/modifier(id=${i.id})}">Modifier</a><form th:action="@{/inscriptions/{id}/supprimer(id=${i.id})}" method="post" onsubmit="return confirm('Supprimer cette inscription ?')"><button type="submit" class="danger sm">Supprimer</button></form></div></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(liste)}"><td colspan="4" class="empty">Aucune inscription pour le moment.</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+</div></body></html>

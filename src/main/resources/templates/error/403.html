@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"><title>Accès refusé</title></head>
+<body class="auth-page">
+<main class="auth">
+  <div class="card">
+    <h2>Accès refusé (403)</h2>
+    <p class="muted">Vous êtes connecté, mais votre rôle ne permet pas cette action. Connectez-vous avec un compte administrateur.</p>
+    <a class="btn" th:href="@{/}">Retour à l’accueil</a>
+  </div>
+</main>
+</body></html>

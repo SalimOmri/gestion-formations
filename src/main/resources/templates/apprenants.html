@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"><title>Gestion des apprenants</title></head>
+<body><div class="app">
+<aside th:replace="~{fragments :: nav('apprenants')}"></aside>
+<main>
+  <div class="page-head"><h1>Gestion des apprenants</h1><p>Ajoutez les apprenants avant de les inscrire à une session.</p></div>
+  <div class="notice" role="status" th:if="${message}" th:text="${message}"></div>
+  <div class="alert" role="alert" th:if="${erreur}" th:text="${erreur}"></div>
+  <div class="split stack">
+    <form class="card" sec:authorize="hasRole('ADMIN')" th:action="@{/apprenants}" th:object="${apprenant}" method="post">
+      <h2 th:text="${apprenant.id == null} ? 'Nouvel apprenant' : 'Modifier l’apprenant'">Nouvel apprenant</h2>
+      <input type="hidden" th:field="*{id}">
+      <label>Numéro <input type="text" th:field="*{numero}" required></label>
+      <label>CIN <input type="text" th:field="*{cin}" required></label>
+      <label>Prénom <input type="text" th:field="*{prenom}" required></label>
+      <label>Nom <input type="text" th:field="*{nom}" required></label>
+      <label>Date de naissance <input type="date" th:field="*{dateNaissance}"></label>
+      <label>Email <input type="email" th:field="*{email}"></label>
+      <button type="submit" th:text="${apprenant.id == null} ? 'Ajouter l’apprenant' : 'Enregistrer'">Ajouter l’apprenant</button>
+      <a class="btn-link" th:if="${apprenant.id != null}" th:href="@{/apprenants}">Annuler</a>
+    </form>
+    <div class="card" sec:authorize="!hasRole('ADMIN')"><h2>Consultation</h2><p class="muted">Seul un administrateur peut ajouter des apprenants. Vous pouvez consulter la liste.</p></div>
+    <section>
+      <h2 class="list-title">Apprenants</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>N°</th><th>Nom complet</th><th>CIN</th><th>Naissance</th><th>Email</th><th>1ère inscription</th><th sec:authorize="hasRole('ADMIN')">Actions</th></tr>
+          <tr th:each="a : ${liste}">
+            <td><span class="chip" th:text="${a.numero}"></span></td>
+            <td th:text="${a.prenom + ' ' + a.nom}"></td>
+            <td th:text="${a.cin}"></td>
+            <td th:text="${#temporals.format(a.dateNaissance,'dd/MM/yyyy')}"></td>
+            <td th:text="${a.email}"></td>
+            <td th:text="${#temporals.format(a.datePremiereInscription,'dd/MM/yyyy')}"></td>
+            <td sec:authorize="hasRole('ADMIN')"><div class="actions"><a class="link" th:href="@{/apprenants/{id}/modifier(id=${a.id})}">Modifier</a><form th:action="@{/apprenants/{id}/supprimer(id=${a.id})}" method="post" onsubmit="return confirm('Supprimer cet apprenant ?')"><button type="submit" class="danger sm">Supprimer</button></form></div></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(liste)}"><td colspan="7" class="empty">Aucun apprenant pour le moment. Ajoutez-en un avec le formulaire.</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+</div></body></html>

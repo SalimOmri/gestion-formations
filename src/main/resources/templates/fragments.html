@@ -1,0 +1,43 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><body>
+
+<aside class="side" th:fragment="nav(active)">
+  <a class="brand" th:href="@{/}"><span class="brand-mark">F</span><span>Gestion des<br>formations</span></a>
+  <nav>
+    <a th:href="@{/}">Accueil</a>
+    <a th:href="@{/recherche}" th:classappend="${active == 'recherche'} ? 'on'">Recherche</a>
+    <a th:href="@{/apprenants}" th:classappend="${active == 'apprenants'} ? 'on'">Apprenants</a>
+    <a th:href="@{/themes}" th:classappend="${active == 'themes'} ? 'on'">Thèmes</a>
+    <a th:href="@{/sessions}" th:classappend="${active == 'sessions'} ? 'on'">Sessions</a>
+    <a th:href="@{/inscriptions}" th:classappend="${active == 'inscriptions'} ? 'on'">Inscriptions</a>
+  </nav>
+  <div class="who" sec:authorize="isAuthenticated()">
+    <span class="who-name" sec:authentication="name">utilisateur</span>
+    <span class="who-role" sec:authorize="hasRole('ADMIN')">Administrateur</span>
+    <span class="who-role" sec:authorize="!hasRole('ADMIN')">Utilisateur</span>
+    <form th:action="@{/logout}" method="post"><button type="submit" class="ghost">Se déconnecter</button></form>
+  </div>
+</aside>
+
+<li class="session" th:fragment="session(s,actions)">
+  <div class="datetile">
+    <span class="m" th:text="${#temporals.format(s.dateDebut,'MMM')}">nov.</span>
+    <span class="d" th:text="${#temporals.format(s.dateDebut,'dd')}">02</span>
+  </div>
+  <div>
+    <h3 th:text="${s.description}">Description</h3>
+    <p class="s-meta">
+      <span class="chip" th:text="${s.theme.theme}">Thème</span>
+      <span th:text="'Du ' + ${#temporals.format(s.dateDebut,'dd/MM/yyyy')} + ' au ' + ${#temporals.format(s.dateFin,'dd/MM/yyyy')}"></span>
+    </p>
+  </div>
+  <div class="s-count">
+    <strong th:text="${s.inscriptions.size()}">0</strong>
+    <span th:text="${s.inscriptions.size() > 1} ? 'inscrits' : 'inscrit'">inscrit</span>
+  </div>
+  <div class="s-actions" th:if="${actions}" sec:authorize="hasRole('ADMIN')">
+    <a class="link" th:href="@{/sessions/{id}/modifier(id=${s.id})}">Modifier</a>
+    <form th:action="@{/sessions/{id}/supprimer(id=${s.id})}" method="post" onsubmit="return confirm('Supprimer cette session ?')"><button type="submit" class="danger sm">Supprimer</button></form>
+  </div>
+</li>
+
+</body></html>

@@ -1,0 +1,28 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.swp
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Base H2 en fichier et journaux
+data/
+*.mv.db
+*.trace.db
+*.log
+HELP.md
+
+# Secrets locaux
+.env
+application-local.properties

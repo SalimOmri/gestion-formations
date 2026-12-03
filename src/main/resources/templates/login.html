@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"><title>Connexion — Gestion des formations</title></head>
+<body class="auth-page">
+<main class="auth">
+  <a class="brand dark" th:href="@{/}"><span class="brand-mark">F</span><span>Gestion des formations</span></a>
+  <form class="card" th:action="@{/login}" method="post">
+    <h2>Connexion</h2>
+    <div class="alert" role="alert" th:if="${param.error}">Nom d’utilisateur ou mot de passe incorrect.</div>
+    <div class="notice" role="status" th:if="${param.logout}">Vous êtes déconnecté.</div>
+    <label>Nom d’utilisateur <input type="text" name="username" autocomplete="username" required autofocus></label>
+    <label>Mot de passe <input type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit">Se connecter</button>
+  </form>
+</main>
+</body></html>

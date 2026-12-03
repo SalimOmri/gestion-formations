@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"><title>Gestion des thèmes</title></head>
+<body><div class="app">
+<aside th:replace="~{fragments :: nav('themes')}"></aside>
+<main>
+  <div class="page-head"><h1>Gestion des thèmes</h1><p>Un thème regroupe plusieurs sessions de formation.</p></div>
+  <div class="notice" role="status" th:if="${message}" th:text="${message}"></div>
+  <div class="alert" role="alert" th:if="${erreur}" th:text="${erreur}"></div>
+  <div class="split">
+    <form class="card" sec:authorize="hasRole('ADMIN')" th:action="@{/themes}" th:object="${themeForm}" method="post">
+      <h2 th:text="${themeForm.id == null} ? 'Nouveau thème' : 'Modifier le thème'">Nouveau thème</h2>
+      <input type="hidden" th:field="*{id}">
+      <label>Thème <input type="text" th:field="*{theme}" required></label>
+      <label>Mots-clés <input type="text" th:field="*{motsCles}" placeholder="séparés par des virgules"></label>
+      <button type="submit" th:text="${themeForm.id == null} ? 'Créer le thème' : 'Enregistrer'">Créer le thème</button>
+      <a class="btn-link" th:if="${themeForm.id != null}" th:href="@{/themes}">Annuler</a>
+    </form>
+    <div class="card" sec:authorize="!hasRole('ADMIN')"><h2>Consultation</h2><p class="muted">Seul un administrateur peut créer des thèmes. Vous pouvez consulter la liste.</p></div>
+    <section>
+      <h2 class="list-title">Thèmes existants</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Id</th><th>Thème</th><th>Mots-clés</th><th>Sessions</th><th sec:authorize="hasRole('ADMIN')">Actions</th></tr>
+          <tr th:each="t : ${liste}">
+            <td th:text="${t.id}"></td>
+            <td th:text="${t.theme}"></td>
+            <td th:if="${t.motsCles != null and !#strings.isEmpty(t.motsCles)}"><span class="chip" th:each="k : ${#strings.listSplit(t.motsCles, ',')}" th:text="${#strings.trim(k)}"></span></td>
+            <td th:unless="${t.motsCles != null and !#strings.isEmpty(t.motsCles)}"></td>
+            <td th:text="${t.sessions.size()}"></td>
+            <td sec:authorize="hasRole('ADMIN')"><div class="actions"><a class="link" th:href="@{/themes/{id}/modifier(id=${t.id})}">Modifier</a><form th:action="@{/themes/{id}/supprimer(id=${t.id})}" method="post" onsubmit="return confirm('Supprimer ce thème ?')"><button type="submit" class="danger sm">Supprimer</button></form></div></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(liste)}"><td colspan="5" class="empty">Aucun thème pour le moment. Créez le premier avec le formulaire.</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+</div></body></html>

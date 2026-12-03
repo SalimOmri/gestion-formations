@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" th:href="@{/css/style.css}"><title>Gestion des sessions</title></head>
+<body><div class="app">
+<aside th:replace="~{fragments :: nav('sessions')}"></aside>
+<main>
+  <div class="page-head"><h1>Gestion des sessions</h1><p>Planifiez une session de formation pour un thème et une période.</p></div>
+  <div class="notice" role="status" th:if="${message}" th:text="${message}"></div>
+  <div class="alert" role="alert" th:if="${erreur}" th:text="${erreur}"></div>
+  <div class="split">
+    <form class="card" sec:authorize="hasRole('ADMIN')" th:action="@{/sessions}" th:object="${sessionForm}" method="post">
+      <h2 th:text="${sessionForm.id == null} ? 'Nouvelle session' : 'Modifier la session'">Nouvelle session</h2>
+      <input type="hidden" th:field="*{id}">
+      <label>Description <input type="text" th:field="*{description}" required></label>
+      <label>Thème
+        <select th:field="*{theme.id}" required>
+          <option value="">-- Choisir un thème --</option>
+          <option th:each="t : ${themes}" th:value="${t.id}" th:text="${t.theme}"></option>
+        </select>
+      </label>
+      <label>Date début <input type="date" th:field="*{dateDebut}" required></label>
+      <label>Date fin <input type="date" th:field="*{dateFin}" required></label>
+      <button type="submit" th:text="${sessionForm.id == null} ? 'Créer la session' : 'Enregistrer'">Créer la session</button>
+      <a class="btn-link" th:if="${sessionForm.id != null}" th:href="@{/sessions}">Annuler</a>
+    </form>
+    <div class="card" sec:authorize="!hasRole('ADMIN')"><h2>Consultation</h2><p class="muted">Seul un administrateur peut planifier des sessions. Vous pouvez consulter la liste.</p></div>
+    <section>
+      <h2 class="list-title">Sessions planifiées</h2>
+      <ul class="sessions">
+        <th:block th:each="s : ${liste}"><li th:replace="~{fragments :: session(${s}, true)}"></li></th:block>
+      </ul>
+      <p class="card empty" th:if="${#lists.isEmpty(liste)}">Aucune session planifiée. Créez-en une avec le formulaire.</p>
+    </section>
+  </div>
+</main>
+</div></body></html>
